@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+
+# Local database & personal application data
+*.db
+*.db-wal
+*.db-shm
+*.csv
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
