@@ -1,7 +1,7 @@
 # BewerbungsTracker (C# & SQLite)
 
 A console-based job application tracker built with **C# (.NET 10)** and **SQLite (`Microsoft.Data.Sqlite`)**.  
-Created as a practical tool to manage *Ausbildung* and *Praktikum* applications while practicing SQL, parameterized queries, and clean separation between database logic and UI.
+Created as a practical tool to manage *Ausbildung* and *Praktikum* applications while practicing SQL, parameterized queries, file I/O, CSV parsing, and clean separation between data/service logic and UI.
 
 ## Features
 
@@ -12,11 +12,15 @@ Created as a practical tool to manage *Ausbildung* and *Praktikum* applications 
 - Status **Statistics** summary (`COUNT(*)`, `GROUP BY Status COLLATE NOCASE`, and total count)
 - Parameterized SQL queries throughout to prevent SQL injection
 - Null-safe reading (`IsDBNull`) for optional columns (`DateSent`, `City`)
+- **Obsidian note service** (`ObsidianNoteService`): read and save Markdown (`.md`) notes at any user-provided path (auto-creates missing folders)
+- **CSV / Google Sheets sync service** (`SheetSyncService`): parses exported Google Sheets CSV files with `TextFieldParser` and performs upsert (`Added` / `Updated` / `Skipped`) via `DatabaseService`
 
 ## Project Structure
 
 - `JobApplication.cs` — data model representing a single row in `Applications`
 - `DatabaseService.cs` — SQLite data access layer (returns `List<JobApplication>`, `Dictionary<string, int>`, and `bool`; no `Console` calls)
+- `ObsidianNoteService.cs` — file I/O service for reading and saving `.md` notes (`ReadNote`, `SaveNote`)
+- `SheetSyncService.cs` — CSV sync service with `SyncResult` (`Added`, `Updated`, `Skipped`) and upsert logic
 - `Program.cs` — interactive console menu calling `DatabaseService`
 
 ## Getting Started
@@ -28,8 +32,4 @@ dotnet restore
 dotnet run
 ```
 
-A local `bewerbungen.db` file is created automatically on first run. Personal `.db` and `.csv` files are excluded via `.gitignore`.
-
-## Planned Next Steps
-
-- Desktop UI using **WPF / XAML** on top of the existing `JobApplication` and `DatabaseService` classes
+A local `bewerbungen.db` file is created automatically on first run. Personal `.db`, `.bak`, and `.csv` files are excluded via `.gitignore`.
